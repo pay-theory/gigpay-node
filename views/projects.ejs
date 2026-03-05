@@ -1,0 +1,34 @@
+<%- include('header') %>
+
+<h1>Projects</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Client</th>
+            <th>Status</th>
+            <th>Total Invoiced</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% projects.forEach(p => { %>
+        <tr>
+            <td><a href="/projects/<%= p.id %>"><%= p.name %></a></td>
+            <td><%= p.client_name %></td>
+            <td>
+                <% if (p.status === 'active') { %>
+                    <span class="badge bg-success">Active</span>
+                <% } else if (p.status === 'completed') { %>
+                    <span class="badge bg-secondary">Completed</span>
+                <% } else if (p.status === 'on_hold') { %>
+                    <span class="badge bg-warning text-dark">On Hold</span>
+                <% } %>
+            </td>
+            <td>$<%= p.total_invoiced.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('footer') %>

@@ -1,0 +1,77 @@
+<%- include('header') %>
+
+<h1>Invoices</h1>
+
+<div class="row mb-3">
+    <div class="col-md-3">
+        <select class="form-select" onchange="window.location.href = this.value ? '/invoices?status=' + this.value : '/invoices'">
+            <option value="" <%= currentStatus === '' ? 'selected' : '' %>>All Statuses</option>
+            <option value="draft" <%= currentStatus === 'draft' ? 'selected' : '' %>>Draft</option>
+            <option value="submitted" <%= currentStatus === 'submitted' ? 'selected' : '' %>>Submitted</option>
+            <option value="approved" <%= currentStatus === 'approved' ? 'selected' : '' %>>Approved</option>
+            <option value="paid" <%= currentStatus === 'paid' ? 'selected' : '' %>>Paid</option>
+            <option value="rejected" <%= currentStatus === 'rejected' ? 'selected' : '' %>>Rejected</option>
+        </select>
+    </div>
+    <div class="col-md-9 text-end">
+        <a href="/invoices/new" class="btn btn-primary">New Invoice</a>
+    </div>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Invoice #</th>
+            <th>Freelancer</th>
+            <th>Project</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% invoices.forEach(inv => { %>
+        <tr>
+            <td><%= inv.invoice_number %></td>
+            <td><%= inv.freelancer_name %></td>
+            <td><%= inv.project_name %></td>
+            <td>$<%= inv.amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td>
+                <% if (inv.status === 'draft') { %>
+                    <span class="badge bg-secondary">Draft</span>
+                <% } else if (inv.status === 'submitted') { %>
+                    <span class="badge bg-info">Submitted</span>
+                <% } else if (inv.status === 'approved') { %>
+                    <span class="badge bg-primary">Approved</span>
+                <% } else if (inv.status === 'paid') { %>
+                    <span class="badge bg-success">Paid</span>
+                <% } else if (inv.status === 'rejected') { %>
+                    <span class="badge bg-danger">Rejected</span>
+                <% } %>
+            </td>
+            <td><%= new Date(inv.created_at).toLocaleDateString() %></td>
+            <td>
+                <% if (inv.status === 'draft') { %>
+                    <form method="POST" action="/invoices/<%= inv.id %>/submit" style="display:inline">
+                        <button type="submit" class="btn btn-info btn-sm">Submit</button>
+                    </form>
+                <% } else if (inv.status === 'submitted') { %>
+                    <form method="POST" action="/invoices/<%= inv.id %>/approve" style="display:inline">
+                        <button type="submit" class="btn btn-primary btn-sm">Approve</button>
+                    </form>
+                    <form method="POST" action="/invoices/<%= inv.id %>/reject" style="display:inline">
+                        <button type="submit" class="btn btn-danger btn-sm">Reject</button>
+                    </form>
+                <% } else if (inv.status === 'approved') { %>
+                    <form method="POST" action="/invoices/<%= inv.id %>/pay" style="display:inline">
+                        <button type="submit" class="btn btn-success btn-sm">Pay</button>
+                    </form>
+                <% } %>
+            </td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('footer') %>

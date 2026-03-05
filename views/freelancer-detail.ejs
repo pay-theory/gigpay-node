@@ -1,0 +1,48 @@
+<%- include('header') %>
+
+<h1><%= freelancer.name %></h1>
+<p><strong>Email:</strong> <%= freelancer.email %></p>
+<p><strong>Specialty:</strong> <%= freelancer.specialty %></p>
+<p><strong>Hourly Rate:</strong> $<%= freelancer.hourly_rate.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></p>
+
+<h2>Invoices</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Invoice #</th>
+            <th>Project</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% invoices.forEach(inv => { %>
+        <tr>
+            <td><%= inv.invoice_number %></td>
+            <td><%= inv.project_name %></td>
+            <td><%= inv.hours %></td>
+            <td>$<%= inv.rate.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td>$<%= inv.amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td>
+                <% if (inv.status === 'draft') { %>
+                    <span class="badge bg-secondary">Draft</span>
+                <% } else if (inv.status === 'submitted') { %>
+                    <span class="badge bg-info">Submitted</span>
+                <% } else if (inv.status === 'approved') { %>
+                    <span class="badge bg-primary">Approved</span>
+                <% } else if (inv.status === 'paid') { %>
+                    <span class="badge bg-success">Paid</span>
+                <% } else if (inv.status === 'rejected') { %>
+                    <span class="badge bg-danger">Rejected</span>
+                <% } %>
+            </td>
+            <td><%= new Date(inv.created_at).toLocaleDateString() %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('footer') %>

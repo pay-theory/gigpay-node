@@ -1,0 +1,32 @@
+<%- include('header') %>
+
+<h1>Freelancers</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Specialty</th>
+            <th>Hourly Rate</th>
+            <th>Total Invoiced</th>
+            <th>Total Paid</th>
+            <th>Outstanding</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% freelancers.forEach(f => { %>
+        <tr>
+            <td><a href="/freelancers/<%= f.id %>"><%= f.name %></a></td>
+            <td><%= f.email %></td>
+            <td><%= f.specialty %></td>
+            <td>$<%= f.hourly_rate.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td>$<%= f.total_invoiced.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td>$<%= f.total_paid.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td>$<%= f.total_outstanding.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('footer') %>

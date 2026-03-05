@@ -1,0 +1,60 @@
+<%- include('header') %>
+
+<h1>Dashboard</h1>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Invoices</h5>
+                <p class="card-text fs-3"><%= totalInvoices %></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Paid</h5>
+                <p class="card-text fs-3">$<%= totalPaid.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Pending Approval</h5>
+                <p class="card-text fs-3">$<%= pendingApproval.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card">
+            <div class="card-body text-center">
+                <h5 class="card-title">Outstanding</h5>
+                <p class="card-text fs-3">$<%= outstanding.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2>Freelancer Balances</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Specialty</th>
+            <th>Total Owed</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% freelancers.forEach(f => { %>
+        <tr>
+            <td><a href="/freelancers/<%= f.id %>"><%= f.name %></a></td>
+            <td><%= f.specialty %></td>
+            <td>$<%= f.total_owed.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('footer') %>

@@ -1,0 +1,65 @@
+<%- include('header') %>
+
+<h1>New Invoice</h1>
+
+<% if (errors.length > 0) { %>
+<div class="alert alert-danger">
+    <ul class="mb-0">
+        <% errors.forEach(err => { %>
+        <li><%= err %></li>
+        <% }) %>
+    </ul>
+</div>
+<% } %>
+
+<form method="POST" action="/invoices">
+    <div class="mb-3">
+        <label for="freelancer_id" class="form-label">Freelancer</label>
+        <select name="freelancer_id" id="freelancer_id" class="form-select" required>
+            <option value="">Select a freelancer</option>
+            <% freelancers.forEach(f => { %>
+            <option value="<%= f.id %>" data-rate="<%= f.hourly_rate %>" <%= values.freelancer_id === f.id ? 'selected' : '' %>><%= f.name %> (<%= f.specialty %>)</option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="project_id" class="form-label">Project</label>
+        <select name="project_id" id="project_id" class="form-select" required>
+            <option value="">Select a project</option>
+            <% projects.forEach(p => { %>
+            <option value="<%= p.id %>" <%= values.project_id === p.id ? 'selected' : '' %>><%= p.name %> &mdash; <%= p.client_name %></option>
+            <% }) %>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <input type="text" name="description" id="description" class="form-control" required value="<%= values.description || '' %>">
+    </div>
+
+    <div class="mb-3">
+        <label for="hours" class="form-label">Hours</label>
+        <input type="number" name="hours" id="hours" class="form-control" step="0.5" min="0.5" required value="<%= values.hours || '' %>">
+    </div>
+
+    <div class="mb-3">
+        <label for="rate" class="form-label">Rate</label>
+        <input type="number" name="rate" id="rate" class="form-control" step="0.01" min="0.01" required value="<%= values.rate || '' %>">
+    </div>
+
+    <button type="submit" class="btn btn-primary">Create Invoice</button>
+    <a href="/invoices" class="btn btn-secondary">Cancel</a>
+</form>
+
+<script>
+document.getElementById('freelancer_id').addEventListener('change', function() {
+    const selected = this.options[this.selectedIndex];
+    const rate = selected.getAttribute('data-rate');
+    if (rate) {
+        document.getElementById('rate').value = rate;
+    }
+});
+</script>
+
+<%- include('footer') %>

@@ -1,0 +1,72 @@
+<%- include('header') %>
+
+<h1>Reports</h1>
+
+<h2>Payments by Freelancer</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Freelancer</th>
+            <th>Total Paid</th>
+            <th>Invoice Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% byFreelancer.forEach(row => { %>
+        <tr>
+            <td><%= row.name %></td>
+            <td>$<%= row.total_paid.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td><%= row.invoice_count %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<h2>Payments by Project</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Project</th>
+            <th>Client</th>
+            <th>Total Paid</th>
+            <th>Invoice Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% byProject.forEach(row => { %>
+        <tr>
+            <td><%= row.name %></td>
+            <td><%= row.client_name %></td>
+            <td>$<%= row.total_paid.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td><%= row.invoice_count %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<h2>Monthly Payments</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Month</th>
+            <th>Total Paid</th>
+            <th>Invoice Count</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% byMonth.forEach(row => { %>
+        <%
+            const parts = row.month.split('-');
+            const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+            const monthLabel = monthNames[parseInt(parts[1], 10) - 1] + ' ' + parts[0];
+        %>
+        <tr>
+            <td><%= monthLabel %></td>
+            <td>$<%= row.total_paid.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td><%= row.invoice_count %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('footer') %>

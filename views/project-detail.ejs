@@ -1,0 +1,55 @@
+<%- include('header') %>
+
+<h1><%= project.name %></h1>
+<p><strong>Client:</strong> <%= project.client_name %></p>
+<p><strong>Status:</strong>
+    <% if (project.status === 'active') { %>
+        <span class="badge bg-success">Active</span>
+    <% } else if (project.status === 'completed') { %>
+        <span class="badge bg-secondary">Completed</span>
+    <% } else if (project.status === 'on_hold') { %>
+        <span class="badge bg-warning text-dark">On Hold</span>
+    <% } %>
+</p>
+
+<h2>Invoices</h2>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Invoice #</th>
+            <th>Freelancer</th>
+            <th>Hours</th>
+            <th>Rate</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        <% invoices.forEach(inv => { %>
+        <tr>
+            <td><%= inv.invoice_number %></td>
+            <td><%= inv.freelancer_name %></td>
+            <td><%= inv.hours %></td>
+            <td>$<%= inv.rate.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td>$<%= inv.amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) %></td>
+            <td>
+                <% if (inv.status === 'draft') { %>
+                    <span class="badge bg-secondary">Draft</span>
+                <% } else if (inv.status === 'submitted') { %>
+                    <span class="badge bg-info">Submitted</span>
+                <% } else if (inv.status === 'approved') { %>
+                    <span class="badge bg-primary">Approved</span>
+                <% } else if (inv.status === 'paid') { %>
+                    <span class="badge bg-success">Paid</span>
+                <% } else if (inv.status === 'rejected') { %>
+                    <span class="badge bg-danger">Rejected</span>
+                <% } %>
+            </td>
+            <td><%= new Date(inv.created_at).toLocaleDateString() %></td>
+        </tr>
+        <% }) %>
+    </tbody>
+</table>
+
+<%- include('footer') %>
