@@ -16,7 +16,7 @@
     "better-sqlite3": "^12.6.2",
     "ejs": "^4.0.1",
     "express": "^4.22.1",
-    "uuid": "^13.0.0"
+    "uuid": "^14.0.0"
   },
   "devDependencies": {
     "jest": "^29.7.0",
